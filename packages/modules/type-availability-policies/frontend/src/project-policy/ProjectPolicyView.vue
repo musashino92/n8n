@@ -275,7 +275,11 @@ onMounted(() => {
 		</N8nSettingsPageHeader>
 		<template v-if="activeTab">
 			<!-- Another kind or another project is another instance, so it starts with its own state. -->
-			<ProjectTypesTab :key="`${projectId}:${activeTab}`" :kind="activeTab">
+			<ProjectTypesTab
+				:key="`${projectId}:${activeTab}`"
+				:kind="activeTab"
+				:project-name="project?.name"
+			>
 				<template #toolbar-start>
 					<N8nSegmentControl
 						v-model="activeTab"
@@ -286,7 +290,7 @@ onMounted(() => {
 				</template>
 			</ProjectTypesTab>
 		</template>
-		<RestrictReviewDialog scope="project" />
+		<RestrictReviewDialog scope="project" :project-name="project?.name" />
 	</N8nSettingsLayout>
 </template>
 
