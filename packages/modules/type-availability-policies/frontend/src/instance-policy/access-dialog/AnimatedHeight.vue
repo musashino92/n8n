@@ -10,7 +10,10 @@ const content = ref<HTMLElement>();
 const scrollbarDelay = ref(0);
 const { start: showScrollbar } = useTimeoutFn(
 	() => {
-		if (wrapper.value) wrapper.value.style.overflowY = '';
+		if (wrapper.value) {
+			wrapper.value.style.overflowY = '';
+			wrapper.value.style.scrollbarGutter = '';
+		}
 	},
 	scrollbarDelay,
 	{ immediate: false },
@@ -42,6 +45,9 @@ useResizeObserver(content, () => {
 	const duration = parseFloat(getComputedStyle(el).transitionDuration) * 1000;
 	if (Math.abs(from - to) < 1 || !(duration > 0)) return;
 	el.style.overflowY = 'hidden';
+	// Without the gutter, the width of the content changes when the scrollbar returns, and text wraps
+	// again. This repeats the transition in a loop.
+	el.style.scrollbarGutter = 'stable';
 	scrollbarDelay.value = duration + 50;
 	showScrollbar();
 });
